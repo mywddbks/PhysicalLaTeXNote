@@ -1,0 +1,209 @@
+\documentclass[UTF8]{ctexart}
+
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\usepackage{array, graphicx}
+
+\geometry{
+    paperwidth=21cm,
+    paperheight=29.7cm,
+    top=2cm,
+    bottom=1.5cm,
+    left=2cm,
+    right=1.5cm
+}
+
+\newtheorem{theorem}{定理}[section]
+\newtheorem{definition}{定义}[section]
+
+\title{质心运动相关}
+\author{陈昱景}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+物理课上提到过多次质心, 但是一直没有给出详细的解释, 也没有列出相关例题, 在这里做一个补充
+
+\section{引入}
+
+高中阶段, 我们会在很多研究过程中把物体当作质点处理, 但是实际上(包括很多题目)我们会遇到多物体的问题. 如何把质点系当成质点研究?
+
+首先要研究的问题, 我们要研究哪个点? 他在什么位置
+
+我们可能会想到用位置的平均值来表示
+
+\[\boldsymbol{r}_c=\boldsymbol{r}_1+\boldsymbol{r}_2+\cdots+\boldsymbol{r}_n\]
+
+这个式子看上去是合理的, 处理运动貌似也没问题, 但是一但有力的加入, 这个式子没法反应各质点质量的关系
+
+所以我们加入质量, 得到下面的式子
+
+\section{质心运动}
+
+\subsection{运动学}
+
+\begin{definition}
+    在空间中有\(n\)个质点, 第\(i\)个质点的质量为\(m_i\), 坐标为\(\boldsymbol{r}_i\), 定义\textbf{质心位置}如下
+    \begin{equation}
+        \boldsymbol{r}_c=\frac{m_1\boldsymbol{r}_1+m_2\boldsymbol{r}_2+\cdots+m_n\boldsymbol{r}_n}{m_1+m_2+\cdots+m_n}
+    \end{equation}
+\end{definition}
+
+为了方便后面的讨论, 我们记\(m_c=m_1+m_2+\cdots+m_n\)为系统质量
+
+这种定义的好处可以在后面的质心运动定理中看到
+
+(1)式中, 等式两边同时对时间\(t\)求导, 可以得到质心位置随时间运动的规律
+
+\begin{definition}
+    定义\textbf{质心速度}为
+    \begin{equation}
+        \boldsymbol{v}_c=\frac{m_1\boldsymbol{v}_1+m_2\boldsymbol{v}_2+\cdots+m_n\boldsymbol{v}_n}{m_c}
+    \end{equation}
+\end{definition}
+
+如果把质心质量移到等式左侧, 我们可以得到第一个质心运动定理
+
+\begin{theorem}
+    系统内各质点动量的矢量和等于系统质心的速度乘以系统的质量
+    \begin{equation}
+        m_c\boldsymbol{v}_c=\boldsymbol{p}_1+\boldsymbol{p}_2+\cdots+\boldsymbol{p}_n
+    \end{equation}
+\end{theorem}
+
+这实际上是动量守恒的一种体现
+
+在系统中, 由牛顿第三定律, 各质点之间的内力和为零, 于是作用于系统的合力等于各质点外力之和, 即
+
+\[\boldsymbol{F}=\boldsymbol{F}_1^{ex}+\boldsymbol{F}_2^{ex}+\cdots+\boldsymbol{F}_n^{ex}\]
+
+再借助\(F=p'(t)\), 我们可以得到
+
+\begin{theorem}
+    作用在系统上的合外力等于系统的总质量乘以系统质心的加速度
+    \begin{equation}
+        \boldsymbol{F}^{ex}=\boldsymbol{p}_1'(t)+\boldsymbol{p}_2'(t)+\cdots+\boldsymbol{p}_n'(t)=m_c\boldsymbol{v}_c'(t)=m_c\boldsymbol{a}_c
+    \end{equation}
+\end{theorem}
+
+这和我们之前说过的\textbf{系统牛顿第二定律}是类似的
+
+\subsection{能量}
+
+在(1)和(2)定义下的质心在能量上有哪些性质呢?
+
+\begin{definition}
+    定义\textbf{质心动能}为
+    \begin{equation}
+        E_{kc}=\frac{1}{2}m_c\boldsymbol{v}_c^2
+    \end{equation}
+\end{definition}
+
+这里要和\textbf{系统动能} \(E_k=\frac{1}{2}m_1\boldsymbol{v}_1^2+\frac{1}{2}m_2\boldsymbol{v}_2^2+\cdots+\frac{1}{2}m_n\boldsymbol{v}_n^2\) 区分开
+
+二者关系可以由\textbf{柯尼希(König)定理}联系起来
+
+\begin{theorem}
+    柯尼希定理
+
+    系统动能等于质心动能与各质点相对质心运动的动能之和, 即
+    \begin{equation}
+        E_k=E_{kc}+\frac{1}{2}m_1(\boldsymbol{v}_1-\boldsymbol{v}_c)^2+\frac{1}{2}m_2(\boldsymbol{v}_2-\boldsymbol{v}_c)^2+\cdots+\frac{1}{2}m_n(\boldsymbol{v}_n-\boldsymbol{v}_c)^2
+    \end{equation}
+\end{theorem}
+
+相信大家对证明过程也没什么兴趣, 这里我们用连加号 \(\displaystyle \sum\) 来表示
+
+\begin{proof}
+    由系统动能定义
+    \begin{align*}
+        E_k&=\sum_{i=1}^{n} \frac{1}{2}m_i\boldsymbol{v}_i^2\\
+        &=\sum_{i=1}^{n} \frac{1}{2}m_i(\boldsymbol{v}_i-\boldsymbol{v}_c+\boldsymbol{v}_c)^2\\
+        &=\sum_{i=1}^{n} \frac{1}{2}m_i\left[(\boldsymbol{v}_i-\boldsymbol{v}_c)^2+2(\boldsymbol{v}_i-\boldsymbol{v}_c)\cdot\boldsymbol{v}_c+\boldsymbol{v}_c^2\right]
+    \end{align*}
+    注意到 \(\displaystyle\sum_{i=1}^{n} m_i(\boldsymbol{v}_i-\boldsymbol{v}_c)=\displaystyle\sum_{i=1}^{n} m_i\boldsymbol{v}_i-\displaystyle\sum_{i=1}^{n} m_i\boldsymbol{v}_c=m_c\boldsymbol{v}_c-m_c\boldsymbol{v}_c=\boldsymbol{0}\)
+    上式有
+    \begin{align*}
+        E_k&=\sum_{i=1}^{n} \frac{1}{2}m_i\left[(\boldsymbol{v}_i-\boldsymbol{v}_c)^2+\boldsymbol{v}_c^2\right]\\
+        &=E_{kc}+\sum_{i=1}^{n} \frac{1}{2}m_i(\boldsymbol{v}_i-\boldsymbol{v}_c)^2
+    \end{align*}
+\end{proof}
+
+(6)式中\(\frac{1}{2}m_1(\boldsymbol{v}_1-\boldsymbol{v}_c)^2+\frac{1}{2}m_2(\boldsymbol{v}_2-\boldsymbol{v}_c)^2+\cdots+\frac{1}{2}m_n(\boldsymbol{v}_n-\boldsymbol{v}_c)^2\)称作系统的\textbf{资用能}(Available energy)
+
+可能咱们在课上看见这仨字也没明白. 我私以为这个名词翻译成"可用能"更为合适. 他是指粒子碰撞时实际可利用的动能
+
+质心的速度受到动量守恒的限制, 也就导致\textbf{质心的动能在碰撞前后近似不变}, 只有资用能可以转换成其他形式的能量
+
+或曰, 质心的速度就不变了吗? 变的兄弟, 变的. 我们引入"质心受到的功"
+
+\begin{definition}
+    质心功为质点所受力之和与质心位移的内积
+    \begin{equation}
+        W_c=\boldsymbol{F}^{ex}\cdot\Delta\boldsymbol{r_c}
+    \end{equation}
+\end{definition}
+
+\begin{theorem}
+    质心动能定理
+
+    质心动能变化量等于质心功
+    \begin{equation}
+        \boldsymbol{F}^{ex}\cdot\Delta\boldsymbol{r_c}=\Delta\left(\frac{1}{2}m_c\boldsymbol{v}_c^2\right)
+    \end{equation}
+\end{theorem}
+
+证明这个式子大概还需要半本书的知识点吧, 这里就当有这个结论了
+
+\section{应用}
+
+\subsection{碰撞}
+
+\subsubsection{弹性碰撞}
+
+一个动量为\(m_1\boldsymbol{v}_1\)的质点和动量为\(m_2\boldsymbol{v}_2\)的质点发生弹性碰撞
+
+前后动能不变, 动量守恒
+
+\begin{align*}
+    \frac{1}{2}m_1\boldsymbol{v}_1^2+\frac{1}{2}m_2\boldsymbol{v}_2^2&=\frac{1}{2}(m_1+m_2)\boldsymbol{v}_c^2+\frac{1}{2}m_1(\boldsymbol{v}_1-\boldsymbol{v}_c)^2+\frac{1}{2}m_2(\boldsymbol{v}_2-\boldsymbol{v}_c)^2\\
+    &=\frac{1}{2}m_1\boldsymbol{v}_3^2+\frac{1}{2}m_2\boldsymbol{v}_4^2\\
+    &=\frac{1}{2}(m_1+m_2)\boldsymbol{v}_c^2+\frac{1}{2}m_1(\boldsymbol{v}_3-\boldsymbol{v}_c)^2+\frac{1}{2}m_2(\boldsymbol{v}_4-\boldsymbol{v}_c)^2\\
+    m_1\boldsymbol{v}_1+m_2\boldsymbol{v}_2&=m_1\boldsymbol{v}_3+m_2\boldsymbol{v}_4
+\end{align*}
+
+很容易得到
+
+\begin{equation}
+    \boldsymbol{v}_1+\boldsymbol{v}_3=\boldsymbol{v}_2+\boldsymbol{v}_4=2\boldsymbol{v}_c
+\end{equation}
+
+\subsubsection{完全非弹性碰撞}
+
+我们知道非弹性碰撞会损失动能, 什么时候动能损失最大呢?
+
+由(6), \(E_k=E_{kc}+\frac{1}{2}m_1(\boldsymbol{v}_1-\boldsymbol{v}_c)^2+\frac{1}{2}m_2(\boldsymbol{v}_2-\boldsymbol{v}_c)^2+\cdots+\frac{1}{2}m_n(\boldsymbol{v}_n-\boldsymbol{v}_c)^2\ge E_{kc}\)
+
+当且仅当\(\boldsymbol{v}_1=\boldsymbol{v}_2=\cdots=\boldsymbol{v}_n=\boldsymbol{v}_c\)时取等
+
+也就是完全非弹性碰撞损失的机械能最多
+
+\subsection{多物块碰撞}
+
+巧用质心动能定理, 我们可以"绕过"物块之间的碰撞, 只研究质心速度(\textbf{碰撞不改变质心速度!!!})
+
+我们这里直接用前人的结果了(不是懒得打字)
+
+和我们在后黑板上贴的处理思想是类似的
+
+\section{小节}
+
+总而言之, 质心是处理碰撞问题的一把利器, 但是\textbf{不建议大题全都使用这种方法}
+
+我个人推荐最后一题遇到那种好几个物块撞来撞去的时候使用这种方法
+
+至于前面的选填, 见仁见智吧, 我个人还是比较喜欢这种小结论的
+
+\end{document}

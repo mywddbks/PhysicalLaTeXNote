@@ -1,2 +1,4 @@
-# PhysicalLaTeXNote
-A back up of physics notes
+# 物理
+
+- 本仓库用于整理物理笔记、公式和实验记录。
+- 目标是保持条理清晰、便于复习与共享。
